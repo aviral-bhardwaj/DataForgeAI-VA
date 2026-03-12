@@ -4,7 +4,7 @@ from pydantic import BaseModel
 
 
 class PipelineCreate(BaseModel):
-    project_id: uuid.UUID
+    project_id: str
     title: str
     description: str
 
@@ -15,9 +15,9 @@ class PipelineUpdate(BaseModel):
 
 
 class PipelineResponse(BaseModel):
-    id: uuid.UUID
-    project_id: uuid.UUID
-    user_id: uuid.UUID
+    id: str
+    project_id: str
+    user_id: str
     title: str
     description: str
     status: str

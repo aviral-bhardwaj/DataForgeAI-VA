@@ -17,7 +17,7 @@ router = APIRouter(tags=["artifacts"])
     "/pipelines/{pipeline_id}/artifacts", response_model=ArtifactListResponse
 )
 async def list_artifacts(
-    pipeline_id: uuid.UUID, db: AsyncSession = Depends(get_db)
+    pipeline_id: str, db: AsyncSession = Depends(get_db)
 ):
     result = await db.execute(
         select(Artifact)
@@ -33,7 +33,7 @@ async def list_artifacts(
 
 @router.get("/artifacts/{artifact_id}/download")
 async def download_artifact(
-    artifact_id: uuid.UUID, db: AsyncSession = Depends(get_db)
+    artifact_id: str, db: AsyncSession = Depends(get_db)
 ):
     result = await db.execute(select(Artifact).where(Artifact.id == artifact_id))
     artifact = result.scalar_one_or_none()
@@ -60,7 +60,7 @@ async def download_artifact(
 
 @router.post("/pipelines/{pipeline_id}/artifacts/download-all")
 async def download_all_artifacts(
-    pipeline_id: uuid.UUID, db: AsyncSession = Depends(get_db)
+    pipeline_id: str, db: AsyncSession = Depends(get_db)
 ):
     # Get pipeline for the title
     pipeline_result = await db.execute(

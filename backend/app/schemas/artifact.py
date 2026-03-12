@@ -4,8 +4,8 @@ from pydantic import BaseModel
 
 
 class ArtifactResponse(BaseModel):
-    id: uuid.UUID
-    pipeline_id: uuid.UUID
+    id: str
+    pipeline_id: str
     artifact_type: str
     filename: str
     content: str
