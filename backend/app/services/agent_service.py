@@ -200,7 +200,7 @@ class AgentService:
                     if artifacts:
                         for art_data in artifacts:
                             artifact = Artifact(
-                                id=uuid.uuid4(),
+                                id=str(uuid.uuid4()),
                                 pipeline_id=pipeline.id,
                                 artifact_type=art_data["type"],
                                 filename=art_data["filename"],
@@ -221,7 +221,7 @@ class AgentService:
                         # No XML tags found — save the full response as a single artifact
                         type_info = ARTIFACT_TYPE_MAP.get(step_name, {})
                         artifact = Artifact(
-                            id=uuid.uuid4(),
+                            id=str(uuid.uuid4()),
                             pipeline_id=pipeline.id,
                             artifact_type=type_info.get("type", step_name),
                             filename=f"{pipeline_name}{type_info.get('filename_suffix', '.txt')}",
@@ -323,7 +323,7 @@ class AgentService:
                     existing.version += 1
                 else:
                     artifact = Artifact(
-                        id=uuid.uuid4(),
+                        id=str(uuid.uuid4()),
                         pipeline_id=pipeline.id,
                         artifact_type=art_data["type"],
                         filename=art_data["filename"],

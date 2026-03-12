@@ -17,12 +17,12 @@ from app.services.agent_service import AgentService
 
 router = APIRouter(prefix="/pipelines", tags=["pipelines"])
 
-DEMO_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
+DEMO_USER_ID = "00000000-0000-0000-0000-000000000001"
 
 
 @router.get("", response_model=list[PipelineResponse])
 async def list_pipelines(
-    project_id: uuid.UUID | None = None, db: AsyncSession = Depends(get_db)
+    project_id: str | None = None, db: AsyncSession = Depends(get_db)
 ):
     query = select(Pipeline).where(Pipeline.user_id == DEMO_USER_ID)
     if project_id:
@@ -60,7 +60,7 @@ async def list_pipelines(
 @router.post("", response_model=PipelineResponse, status_code=201)
 async def create_pipeline(data: PipelineCreate, db: AsyncSession = Depends(get_db)):
     pipeline = Pipeline(
-        id=uuid.uuid4(),
+        id=str(uuid.uuid4()),
         project_id=data.project_id,
         user_id=DEMO_USER_ID,
         title=data.title,
@@ -86,7 +86,7 @@ async def create_pipeline(data: PipelineCreate, db: AsyncSession = Depends(get_d
 
 
 @router.get("/{pipeline_id}", response_model=PipelineResponse)
-async def get_pipeline(pipeline_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+async def get_pipeline(pipeline_id: str, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Pipeline).where(Pipeline.id == pipeline_id))
     pipeline = result.scalar_one_or_none()
     if not pipeline:
@@ -114,7 +114,7 @@ async def get_pipeline(pipeline_id: uuid.UUID, db: AsyncSession = Depends(get_db
 
 
 @router.delete("/{pipeline_id}", status_code=204)
-async def delete_pipeline(pipeline_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+async def delete_pipeline(pipeline_id: str, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Pipeline).where(Pipeline.id == pipeline_id))
     pipeline = result.scalar_one_or_none()
     if not pipeline:
@@ -125,7 +125,7 @@ async def delete_pipeline(pipeline_id: uuid.UUID, db: AsyncSession = Depends(get
 
 @router.post("/{pipeline_id}/generate")
 async def generate_pipeline(
-    pipeline_id: uuid.UUID,
+    pipeline_id: str,
     body: PipelineGenerateRequest | None = None,
     db: AsyncSession = Depends(get_db),
 ):
@@ -152,7 +152,7 @@ async def generate_pipeline(
 
 @router.get("/{pipeline_id}/stream")
 async def stream_pipeline(
-    pipeline_id: uuid.UUID, db: AsyncSession = Depends(get_db)
+    pipeline_id: str, db: AsyncSession = Depends(get_db)
 ):
     result = await db.execute(select(Pipeline).where(Pipeline.id == pipeline_id))
     pipeline = result.scalar_one_or_none()
@@ -176,7 +176,7 @@ async def stream_pipeline(
 
 @router.post("/{pipeline_id}/refine")
 async def refine_pipeline(
-    pipeline_id: uuid.UUID,
+    pipeline_id: str,
     body: PipelineRefineRequest,
     db: AsyncSession = Depends(get_db),
 ):

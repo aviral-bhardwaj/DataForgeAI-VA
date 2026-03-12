@@ -20,12 +20,12 @@ from app.models.project import Project
 from app.models.pipeline import Pipeline
 from app.models.artifact import Artifact
 
-DEMO_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
-PROJECT_1_ID = uuid.UUID("00000000-0000-0000-0000-000000000010")
-PROJECT_2_ID = uuid.UUID("00000000-0000-0000-0000-000000000020")
-PIPELINE_1_ID = uuid.UUID("00000000-0000-0000-0000-000000000100")
-PIPELINE_2_ID = uuid.UUID("00000000-0000-0000-0000-000000000200")
-PIPELINE_3_ID = uuid.UUID("00000000-0000-0000-0000-000000000300")
+DEMO_USER_ID = str("00000000-0000-0000-0000-000000000001")
+PROJECT_1_ID = str("00000000-0000-0000-0000-000000000010")
+PROJECT_2_ID = str("00000000-0000-0000-0000-000000000020")
+PIPELINE_1_ID = str("00000000-0000-0000-0000-000000000100")
+PIPELINE_2_ID = str("00000000-0000-0000-0000-000000000200")
+PIPELINE_3_ID = str("00000000-0000-0000-0000-000000000300")
 
 NOTEBOOK_CONTENT = '''# Databricks notebook source
 # MAGIC %md
@@ -641,7 +641,7 @@ def seed():
         "SYNC_DATABASE_URL",
         os.environ.get(
             "DATABASE_URL",
-            "postgresql://dataforge:dataforge_secret@localhost:5432/dataforge",
+            "sqlite:///./dataforge.db",
         ),
     ).replace("postgresql+asyncpg://", "postgresql://")
 
@@ -738,32 +738,32 @@ def seed():
         # Create artifacts for pipeline 1
         artifacts = [
             Artifact(
-                id=uuid.uuid4(), pipeline_id=PIPELINE_1_ID,
+                id=str(uuid.uuid4()), pipeline_id=PIPELINE_1_ID,
                 artifact_type="notebook", filename="sales_data_ingestion.py",
                 content=NOTEBOOK_CONTENT, language="python",
             ),
             Artifact(
-                id=uuid.uuid4(), pipeline_id=PIPELINE_1_ID,
+                id=str(uuid.uuid4()), pipeline_id=PIPELINE_1_ID,
                 artifact_type="schema", filename="schema_ddl.sql",
                 content=SCHEMA_DDL, language="sql",
             ),
             Artifact(
-                id=uuid.uuid4(), pipeline_id=PIPELINE_1_ID,
+                id=str(uuid.uuid4()), pipeline_id=PIPELINE_1_ID,
                 artifact_type="schema_meta", filename="schema_metadata.yaml",
                 content=SCHEMA_META, language="yaml",
             ),
             Artifact(
-                id=uuid.uuid4(), pipeline_id=PIPELINE_1_ID,
+                id=str(uuid.uuid4()), pipeline_id=PIPELINE_1_ID,
                 artifact_type="dashboard", filename="dashboard_config.json",
                 content=DASHBOARD_JSON, language="json",
             ),
             Artifact(
-                id=uuid.uuid4(), pipeline_id=PIPELINE_1_ID,
+                id=str(uuid.uuid4()), pipeline_id=PIPELINE_1_ID,
                 artifact_type="dq_rules", filename="dq_validation.yaml",
                 content=DQ_RULES, language="yaml",
             ),
             Artifact(
-                id=uuid.uuid4(), pipeline_id=PIPELINE_1_ID,
+                id=str(uuid.uuid4()), pipeline_id=PIPELINE_1_ID,
                 artifact_type="readme", filename="README.md",
                 content=README_CONTENT, language="markdown",
             ),

@@ -7,8 +7,8 @@ class Settings(BaseSettings):
     secret_key: str = "dev_secret_key_change_me"
 
     # Database
-    database_url: str = "postgresql+asyncpg://dataforge:dataforge_secret@localhost:5432/dataforge"
-    sync_database_url: str = "postgresql://dataforge:dataforge_secret@localhost:5432/dataforge"
+    database_url: str = "sqlite+aiosqlite:///./dataforge.db"
+    sync_database_url: str = "sqlite:///./dataforge.db"
 
     # Redis
     redis_url: str = "redis://localhost:6379"

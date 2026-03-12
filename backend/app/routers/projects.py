@@ -17,7 +17,7 @@ from app.schemas.project import (
 router = APIRouter(prefix="/projects", tags=["projects"])
 
 # For development: use a fixed demo user ID
-DEMO_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
+DEMO_USER_ID = "00000000-0000-0000-0000-000000000001"
 
 
 async def _ensure_demo_user(db: AsyncSession) -> User:
@@ -68,7 +68,7 @@ async def list_projects(db: AsyncSession = Depends(get_db)):
 async def create_project(data: ProjectCreate, db: AsyncSession = Depends(get_db)):
     user = await _ensure_demo_user(db)
     project = Project(
-        id=uuid.uuid4(),
+        id=str(uuid.uuid4()),
         user_id=user.id,
         name=data.name,
         description=data.description,
@@ -88,7 +88,7 @@ async def create_project(data: ProjectCreate, db: AsyncSession = Depends(get_db)
 
 
 @router.get("/{project_id}", response_model=ProjectResponse)
-async def get_project(project_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+async def get_project(project_id: str, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Project).where(Project.id == project_id))
     project = result.scalar_one_or_none()
     if not project:
@@ -111,7 +111,7 @@ async def get_project(project_id: uuid.UUID, db: AsyncSession = Depends(get_db))
 
 
 @router.delete("/{project_id}", status_code=204)
-async def delete_project(project_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+async def delete_project(project_id: str, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Project).where(Project.id == project_id))
     project = result.scalar_one_or_none()
     if not project:
